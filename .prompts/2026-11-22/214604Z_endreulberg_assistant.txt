@@ -1,0 +1,8 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-22T21:46:04Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#87 is merged and on its way into dev by itself.
+
+I'm following the run. When it's done, I'll read Argo CD's state in dev with my read-only access to the cluster: its pods, and what its Applications show. If my network is blocked from Azure again, I'll take that part from the run's log instead.

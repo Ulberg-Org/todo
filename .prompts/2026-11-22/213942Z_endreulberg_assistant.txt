@@ -1,0 +1,6 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-22T21:39:42Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#86 is merged. Its merge also triggers an apply and `start dev`, which queues behind #85's run (applies never run in parallel). I'm waiting for #85's run to finish, and will report what Argo CD shows in dev.

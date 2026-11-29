@@ -1,0 +1,20 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-23T10:57:51Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Step C1 is ready as **platform #88**. Dev was down, so I rendered it exactly the way Argo CD's plugin does and found three faults before any run:
+
+1. **Dev's root Application couldn't render at all** (`apps/todo: no image tag for 'dev'`), so Argo CD has synced nothing since #85. Fix: dev's tag set to the latest todo build (`b81577c…`, pushed, signed and with an SBOM). It's set by hand for now, until the GitOps flow moves it on every merge.
+2. **The gateway had no `EnvoyProxy` in dev,** so no proxy would start. Fix: a public Azure load balancer on dev's static address (`pip-dev`), using the two annotations from [Microsoft's guide](https://learn.microsoft.com/en-us/azure/aks/static-ip).
+3. **`dev.yaml`'s database host was a guess from before Phase 3.** Now it's the real server.
+
+**Checked against AKS:** its managed Cilium supports our network rules, the baseline leaves AKS's system pods alone, and Argo CD may use HTTPS out. Root and app render with exit 0, and the renderer's tests pass 20/20.
+
+**Two open points, written in the PR:**
+- **The static address's permissions.** Microsoft grants the cluster rights on the IP's whole resource group; we grant it on the address only (D84). If that's not enough, the gateway service's events show it after the run, and the fix is one role assignment.
+- **The todo app can't run in dev yet** (step C2). In Azure the backend must sign in to Postgres with its Entra identity instead of a password (D69), which takes a change in the backend's code and a service account from the renderer. It also lacks a route through the gateway. Until then, `todo` shows as unhealthy in Argo CD, and the rest isn't affected.
+
+**Your one click:** approve #88: <https://github.com/Ulberg-Org/platform/pull/88/files>. The merge starts dev by itself, and dev is down now, so it's a full start of about 15 minutes. Then I'll read Argo CD's Applications and the gateway's events in the cluster, if my network lets me through.
+
+**After that, C2:** the todo app in Azure, with Entra sign-in to the database and its route through the gateway.

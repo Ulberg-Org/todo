@@ -1,0 +1,15 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-22T21:36:37Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#85 and todo #43 are merged.
+
+**Running now:** #85's merge, on its way into dev without any click. It applies, then `start dev` installs Argo CD with its root Application. I'm following the run, and when it's done I'll check, read-only:
+- that the run needed 0 approvals;
+- that the script reported "Argo CD … and its root application";
+- what Argo CD's applications show in dev.
+
+The last part is the basis for step C.
+
+**One small approval:** platform #86, the style guide's platform copy (one line, identical to todo's): <https://github.com/Ulberg-Org/platform/pull/86/files>.

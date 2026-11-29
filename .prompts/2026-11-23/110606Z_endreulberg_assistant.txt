@@ -1,0 +1,17 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-23T11:06:06Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Everything on your machine is taken down:
+- **the Lima VM** `endre-agent-platform` is stopped, along with its proxy process (the other VM was already stopped);
+- **the local cluster** is removed with `make down`;
+- **the MCP containers** (Grafana ×2, Postgres) and the **buildx builder** are stopped.
+
+**#88 was blocked by a bug in my leftovers check.** Dev is destroyed, so its state has no resources at all, and the check failed on that instead of saying "nothing left over". Two fixes, now on #88:
+- `null` resources count as none;
+- an empty group is no longer an error.
+
+There's a new test for exactly this case, and all 6 cases pass. While fixing it I also made a mistake of my own: one commit was published before its test had passed, because I piped the test into `tail` and the pipe hid the failure. The last commit was only published after the test passed on its own.
+
+**Your click:** my push dismissed your approval, so please **approve #88 once more** when its CI is green (I'm following it): <https://github.com/Ulberg-Org/platform/pull/88/files>. Then I'll merge, and dev starts by itself, a full start of about 15 minutes.
