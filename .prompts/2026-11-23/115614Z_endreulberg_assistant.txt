@@ -1,0 +1,13 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-23T11:56:14Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#88 is merged, and dev is starting by itself. Dev was down, so it's a full start of about 15 minutes.
+
+After the run, I'll give Argo CD four minutes to sync, then read in the cluster:
+- the state of its Applications;
+- whether the gateway's service got dev's static address, and what its events say about the permissions;
+- which pods aren't running.
+
+I'll report as soon as I have it.

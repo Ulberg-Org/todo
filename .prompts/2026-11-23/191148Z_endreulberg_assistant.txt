@@ -1,0 +1,25 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-23T19:11:48Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+The research gives a clear pattern. **Npgsql's `UsePeriodicPasswordProvider`** fetches an Entra token (scope `https://ossrdbms-aad.database.windows.net/.default`) with Azure.Identity and uses it as the password, refreshed before it expires. The username is the identity's name. Sources: [Microsoft .NET blog](https://devblogs.microsoft.com/dotnet/using-postgre-sql-with-dotnet-and-entra-id/), [Microsoft Tech Community](https://techcommunity.microsoft.com/blog/appsonazureblog/azure-postgresql-entra-id-authentication-and-net/4158132), [Microsoft Learn: managed identity](https://learn.microsoft.com/azure/postgresql/flexible-server/how-to-connect-with-managed-identity).
+
+What I found in our own code:
+- **No `HTTPRoute` is correct.** `platform.yaml` says the public API has no endpoints yet (Phase 6). So that wasn't a fault.
+- **One real obstacle.** The backend's identity (`id-todo-backend-dev`) is created anew on every `start`, so its **client ID changes every time**. But the service account's workload-identity annotation needs that client ID, and Argo CD renders it from Git, where it can't change per start.
+
+Three decisions for C2:
+
+❓ **Q1 - Where does the app's identity live?**
+➡️ **Permanent, next to the group (D95).** The `access` stack creates `id-<app>-<service>-<env>` in `rg-<env>`, so its client ID is fixed and can be in Git. The environment stack keeps only the federation to the current cluster's issuer, which changes per start, and the database principal, which comes with the server. It's the same idea as D95: what has to outlive the environment, does.
+
+❓ **Q2 - How does the backend sign in?**
+➡️ **When the connection string has no password,** Npgsql uses `UsePeriodicPasswordProvider` with Azure.Identity's workload-identity credential (Microsoft's package, well over 1M downloads a week). Locally it stays a password, as today. That's one code path, chosen by what the connection string says.
+
+❓ **Q3 - Where is "password or Entra" decided?**
+➡️ **In the environment's overlay (D60):**
+- `database.signIn: password` locally: the secret, as today;
+- `entra` in dev and prod: the renderer writes a service account with the identity's client ID, the pod label for workload identity, and a connection string without a password (host, database, username = the identity's name).
+
+I'm still following dev's start and will report Argo CD's state, the gateway's address and its events as soon as they're in.

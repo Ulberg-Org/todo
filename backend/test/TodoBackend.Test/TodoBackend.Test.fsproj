@@ -5,6 +5,7 @@
   <ItemGroup>
     <Compile Include="Server.fs" />
     <Compile Include="ApiTests.fs" />
+    <Compile Include="DatabaseTests.fs" />
     <Compile Include="Main.fs" />
   </ItemGroup>
   <ItemGroup>

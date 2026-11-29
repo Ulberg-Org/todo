@@ -1,0 +1,14 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-22T21:33:58Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Fixed, and written down so it doesn't happen again:
+- **In #85:** the Argo CD bootstrap is `Bootstrap.argocd … |> ignore`, with no fake output. The renderer import in `shared` gets the same treatment, and `rendererImage` builds the ACR address directly (39 lines become 19). Both stacks build without warnings, and formatting and the style check pass. CI is running again on the new commit.
+- **Style guide, todo #43:** §2 gets the exception our Pulumi code already used: a resource nothing needs a handle to is `|> ignore`, "never a made-up output or binding just to avoid `ignore`". The platform repo's copy follows once #43 is merged. I've also saved it as a rule for myself.
+
+**Approvals needed:**
+1. **#85** (Argo CD in Azure; my fix dismissed the old approval, if there was one): <https://github.com/Ulberg-Org/platform/pull/85/files>
+2. **todo #43** (the style guide): <https://github.com/Ulberg-Org/todo/pull/43/files>
+
+For each: "Review changes", "Approve", "Submit review". I'll merge them when their checks are green. #85's merge then runs into dev by itself and installs Argo CD.

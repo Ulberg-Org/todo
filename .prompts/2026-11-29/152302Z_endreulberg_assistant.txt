@@ -1,0 +1,21 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:23:02Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Yes, it fits what we've chosen well. Nothing has to be reversed.
+
+**At the edge (infra):** Envoy Gateway, which we run in every environment, has JWT validation built in (`SecurityPolicy` with `jwt` providers). It checks the token's signature against the issuer's keys (JWKS), the issuer, the audience and the expiry, and can pass claims on as headers. With Entra as the issuer:
+- requests without a valid token stop at the gateway, deny by default, at the edge;
+- one shared solution for all apps, which is the "lift it a level up" rule.
+
+**In the app:** ASP.NET's standard JwtBearer validates the same token again (zero trust: the app doesn't blindly trust the gateway). Authorization then comes from the claims, e.g. the e-mail, the same pattern as `reference/` ("permissions resolved from the JWT email"). Oxpecker runs on ASP.NET, so that's ordinary middleware.
+
+**What it would take, in short:**
+- **An app registration in Entra** per API (the audience) and one for the browser (PKCE). The `access` stack can create them, like the groups.
+- **The gateway must reach Entra's key endpoint** (`login.microsoftonline.com`). Its network rule allows only the cluster and the API server out today, so that's one extra egress rule.
+- **Locally:** either real Entra (needs internet, works on kind as it is), or a small local token issuer for offline work. D60 already says sign-in may differ per environment.
+- **Agents (A2A):** Claude's agents and services get their tokens from their own Entra identities (workload identity, client credentials), so the same check covers them. That's in line with D88/D91.
+- **Traces:** unaffected; `traceparent` passes through the gateway as today.
+
+**Where it belongs:** PLAN already has it in **Phase 6 (edge + application security)**. Nothing in Phases 3–4 blocks it, and the gateway and Entra we've just set up are exactly what it builds on.

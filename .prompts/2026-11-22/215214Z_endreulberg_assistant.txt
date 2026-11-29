@@ -1,0 +1,25 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-22T21:52:14Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+**Argo CD runs in Azure now.** The run went into dev by itself, with no click: "Argo CD 10.14.0 and its root application (https://github.com/Ulberg-Org/platform, dev)", created in 88 seconds. From now on Argo CD manages itself and dev from GitHub.
+
+I couldn't read Argo CD's state in the cluster myself: my machine can't resolve the cluster's address ("no such host"). That's the same network problem as earlier with Azure's API.
+
+**Where we are in Phase 4:**
+- ✅ **D99:** one approval into dev, proven several times now, with 0 approvals in each run.
+- ✅ **D100 step A:** the cluster can pull from our ACR (with the ABAC role fault fixed), and the renderer is in ACR.
+- ✅ **D100 step B:** Argo CD bootstrapped like locally, with one root Application template.
+- ⏭️ **Step C:** `baseline` and `gateway` healthy in dev, then the todo app. I need to see what Argo CD's Applications show in dev to start on it.
+
+**To let me continue on step C,** either:
+- **switch network or VPN,** as earlier today, so I can read the cluster myself; or
+- **run this yourself** and paste the output:
+  ```
+  az aks get-credentials -g rg-dev -n aks-dev --overwrite-existing && kubelogin convert-kubeconfig -l azurecli
+  kubectl get applications -n argocd
+  kubectl get pods -A | grep -v Running
+  ```
+
+Dev is destroyed by itself 4 hours after the latest merge, around 02:50 tonight if nothing else is merged.

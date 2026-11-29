@@ -1,0 +1,17 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-22T21:42:42Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+The run into dev needed **0 approvals**, so D99 works. But Argo CD's bootstrap failed on my mistake: `helm pull -d` needs its target directory to exist, and the CLI creates it first, which my script didn't.
+
+**The fix, platform #87,** is one line (`mkdir`). This time I tested in the sandbox before the PR:
+- the script's pull part, run unchanged: the chart is downloaded and its digest checks out;
+- `helm template` with dev's values renders 49 objects, with Argo CD 3.6.1 and the renderer from our ACR;
+- the root Application fills in correctly.
+
+The only part I can't test beforehand is the install into the cluster itself.
+
+**Your one click:** approve #87: <https://github.com/Ulberg-Org/platform/pull/87/files>. After that it runs into dev by itself, and I'll follow it.
+
+#86's run (the style guide) also runs `start dev`, which fails in the same place until #87 is merged. That's harmless: it changes nothing else.

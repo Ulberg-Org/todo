@@ -1,0 +1,20 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:20:27Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Jane Street's **Socratic tutor is installed** as your own skill: `~/.claude/skills/socratic-tutor/` (`SKILL.md` plus its MIT licence). I read it in full first; it's pure instruction text, with no scripts. It takes effect in **new** Claude Code sessions, started with e.g. "teach me Kubernetes networking" or "quiz me on F# computation expressions".
+
+**C2, decided myself as you asked:**
+- the app's identity becomes **permanent** (in `access`, next to the group, D95), so its client ID can be in Git;
+- the backend signs in to Postgres with **Entra tokens** (Npgsql's `UsePeriodicPasswordProvider` + Azure.Identity) when the connection string has no password, and locally with a password, as today;
+- the environment's overlay decides `password` or `entra`.
+
+I'll write that as D101 in PLAN and build it next.
+
+**To continue, my agent needs to sign in again.** It's been six days, so both its Azure session and the GitHub token it signs have expired (HTTP 401). In your own terminal, with the agent's passkey:
+```
+AZURE_CONFIG_DIR=~/.azure-agent az login --tenant e17ac17e-d8cd-4280-a4e5-94ad2bb85549
+```
+
+Then I'll also check how #88's start went: whether dev ran Argo CD with `baseline` and `gateway`, and what the gateway's address showed. Dev itself has been destroyed by the schedule since.

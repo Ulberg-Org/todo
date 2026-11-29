@@ -1,0 +1,10 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-23T11:10:26Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#88 is all green, and the leftovers check passes on the destroyed dev: "No leftovers for dev: everything in rg-dev is in its state".
+
+It's only waiting for your **re-approval**, since my push dismissed the old one: <https://github.com/Ulberg-Org/platform/pull/88/files>, then "Review changes", "Approve", "Submit review".
+
+When you've approved it, I'll merge it and dev starts by itself. Then I'll read Argo CD's Applications and the gateway's events.

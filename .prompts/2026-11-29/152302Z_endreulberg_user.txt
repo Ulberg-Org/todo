@@ -1,0 +1,6 @@
+author: endreulberg
+role: user
+timestamp: 2026-11-29T15:23:02Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Quick question, would it be feasible to do JWT auth in infra and in app with the choices made now?

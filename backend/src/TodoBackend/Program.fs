@@ -10,6 +10,7 @@ open Microsoft.Extensions.Logging
 open Oxpecker
 open Core.BuildInfo
 open TodoBackend.Api
+open TodoBackend.Storage
 
 /// Each API answers on its own port (D73), so the platform can route and allow each one separately: the
 /// gateway only reaches the public port, and nothing but the platform reaches the management one.
@@ -73,7 +74,13 @@ let create (args: string array) : WebApplication =
     |> ignore
 
     let services =
-        builder.Services.AddRouting().AddOxpecker().AddNpgsqlDataSource(connectionString)
+        builder.Services
+            .AddRouting()
+            .AddOxpecker()
+            .AddNpgsqlDataSource(
+                connectionString,
+                fun source -> Database.configure (Database.SignIn.ofConnectionString connectionString) source
+            )
         |> Telemetry.add build serviceName
 
     let app = builder.Build()
