@@ -1,0 +1,12 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:37:53Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Yes, one Azure Postgres server per application, so the todo app gets its own, `psql-todo-todo-dev`. A server is shared by nobody else.
+
+To be exact: one server per **database an app declares** in its `platform.yaml`. Todo declares one, so that's one server per app. If an app ever declared two databases, it would get two servers, not one shared between them. That matches locally, where it's one container per database.
+
+We agree, then. I'll build it as its own PR right after C2, with D85 in PLAN written out ("one server per app database, as locally").
+
+**Next from you:** approve **todo #49** (<https://github.com/Ulberg-Org/todo/pull/49/files>). I'll merge it, CI builds the new backend image, I point #100 at it, and then #100 needs your approval.

@@ -1,0 +1,10 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:41:56Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#100 is all green with the new image tag. It's only waiting for your approval: <https://github.com/Ulberg-Org/platform/pull/100/files>.
+
+The database-per-app change touches the same files as #100 (the Postgres and bootstrap modules). So I'll start it as soon as #100 is merged, from the new `main`, so the two PRs don't conflict and nothing is stacked. When you've approved, I'll merge, follow dev's start, and check in the cluster:
+- that the roles Job and the backend reach Postgres;
+- that the backend signs in with its Entra token.

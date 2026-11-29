@@ -1,0 +1,6 @@
+author: endreulberg
+role: user
+timestamp: 2026-11-29T15:35:27Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Apps sign in to postgres as thei entra identity? Does that mean that some apps are expected to share PSQL nodes? because I did not design for that

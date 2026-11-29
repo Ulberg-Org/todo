@@ -1,0 +1,28 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:28:38Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+I've built C2, the todo app in Azure, as two PRs. Their CI is running now.
+
+**Found in the last `start`:** the roles Job failed four times, about 30 minutes each. Argo CD had applied the cluster's deny-by-default network rule (the `baseline`), and it exempts the platform's namespaces but not `platform-db`. The Job could no longer reach Entra or Postgres.
+
+**platform #100:**
+- **The roles Job gets its own network rule:** name lookups, HTTPS out for Entra's token, and Postgres only in the database subnet.
+- **The environment stack creates each app's service account** linked to its Entra identity, so that identity's ID never has to be in Git.
+- **The renderer gets a sign-in setting per environment** (`database.signIn`): `password` locally (as before), `entra` in dev. With `entra` the app's connection string has no password, the pod runs as that service account, and the app's network rule allows HTTPS out for Entra's token.
+- **Tests:** a new renderer test, written to fail first, now passes (renderer 21/21, environment 13/13).
+
+**todo #49:**
+- **The backend fetches an Entra token instead of using a password** when its connection string has none, with Microsoft's Azure.Identity 1.21.0 and Npgsql's built-in token refresh.
+- **PLAN D101** records the choices I made myself.
+- **Tests:** two new ones, written to fail first; backend tests pass 8/8.
+
+**The order matters, so dev gets the new backend:**
+1. **Approve todo #49 first:** <https://github.com/Ulberg-Org/todo/pull/49/files>. I merge it, and CI builds and pushes the new backend image.
+2. **I update #100** to point dev at that new image (before you approve #100, so you only approve once).
+3. **Then approve #100:** <https://github.com/Ulberg-Org/platform/pull/100/files>. Its merge starts dev by itself.
+
+Also done:
+- **Jane Street's Socratic tutor** is installed in `~/.claude/skills/socratic-tutor/`. It works in new sessions with "teach me …" or "quiz me on …".
+- **The sandbox VM:** I started it without its network proxy by mistake for about a minute. Nothing ran in it during that time. It now runs confined again, and my sync helper refuses to run unless the VM is confined.
