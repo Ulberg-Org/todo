@@ -1,0 +1,15 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T16:07:18Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Azure still has no B1ms capacity for Postgres in Sweden Central.
+
+I want evidence before I change the size or zone: Azure's list of Postgres sizes per zone in Sweden Central (`list-skus`). But my network is blocked from Azure's API again ("JSON is invalid", the same Front Door block as before), so I can't fetch it.
+
+**Simplest from you: turn on the VPN (or switch network), as you did last time, and say "go".** Then I'll:
+1. fetch which sizes and zones have capacity right now;
+2. pick the closest option myself (preferably B1ms in a specific zone, otherwise the next B-size), and say what it costs;
+3. make the change as a PR, checked against that list.
+
+If you'd rather not touch the VPN, the alternative is to wait a few hours and retry. Capacity shortages like this often pass, but I have no evidence that this one will.

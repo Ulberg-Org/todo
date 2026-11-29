@@ -1,0 +1,30 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T18:03:54Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+**Dev works end to end now:**
+- **All five Argo CD Applications are synced and healthy:** `platform`, `argocd`, `baseline`, `gateway` and `todo`. Argo CD manages dev from GitHub.
+- **The gateway answers on dev's static address** (`ulberg-dev.swedencentral.cloudapp.azure.com` → `20.91.253.10`) with HTTP 404, which is right, since the API has no routes yet (Phase 6). The load balancer got the address with the rights we grant on the address alone, so the open point from #88 is settled: D84's narrow permission is enough.
+- **The backend signs in to Postgres with its Entra identity.** Both pods are `Healthy`, and their readiness check queries the database (`Database.ping`), so a pod is only ready once it has fetched its token and its query has gone through. That makes D69/D101 proven in Azure, with no password anywhere.
+- **The database:** its own server per app (`psql-ulberg-todo-todo-dev`, General Purpose), and the roles Job succeeded.
+- **Clicks:** your PR approval was the only one, start to finish.
+
+**Lessons from the way here, now guarded in CI:**
+- the pinned renderer must be able to render dev;
+- the configured Postgres size must be offered in the region;
+- leftovers are checked against the state;
+- `start` reports what dev runs.
+
+**Remaining in Phase 4,** in PLAN's order:
+- Argo CD's UI with Entra SSO;
+- the app's database migrations in Azure (D92);
+- `db-proxy` and `platform db`;
+- the baseline for replicas, HPA and PDB;
+- the release flow to prod.
+
+**Two small TODOs for PLAN:**
+- back to B1ms once Azure grants Burstable capacity;
+- `apps/todo.yaml`'s dev tag should move by itself on every todo merge (today I bump it by hand).
+
+**Housekeeping:** dev is destroyed by itself 4 hours after the latest merge, around 22:00.

@@ -1,0 +1,12 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T17:07:09Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+The release (`v0.2.5`) is building, and that takes a while (renderer and CLI, for two CPU architectures).
+
+**What's ready on the branch:**
+- **The bootstrap runs again** when Argo CD's dev values change, so a new renderer actually reaches the running Argo CD.
+- **The new CI check runs the pinned renderer against the PR's tree.** Against today's pin it fails with exactly today's error (red, as intended).
+
+As soon as the release is done, I'll put `v0.2.5`'s digest into `shared:renderer` and `values-dev.yaml` and check it in the sandbox: the same check must turn green. Then I'll open the PR, and you'll have one approval.

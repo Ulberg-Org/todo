@@ -1,0 +1,8 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:52:16Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+todo #50 is merged. C2's run is still in `start dev`: the apply went through, and dev is being built from scratch.
+
+I'll merge #101 as soon as I've reported on C2's result: Argo CD, the roles Job, the backend's sign-in, and the gateway's address. You don't have to do anything until then.

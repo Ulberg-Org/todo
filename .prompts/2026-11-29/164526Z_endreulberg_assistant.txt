@@ -1,0 +1,21 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T16:45:26Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Dev started fully for the first time with all of C2:
+- **The Postgres server** `psql-ulberg-todo-todo-dev` (General Purpose) was created.
+- **The roles Job succeeded in 13 seconds**, so its network rule works and it reached Entra and Postgres.
+- **No clicks** were needed in the run.
+
+**Not yet confirmed:** dev's address resolves to the static IP (`20.91.253.10`), but nothing answers on it yet. Either Argo CD hasn't synced the gateway yet, or our cluster identity lacks rights on the address's resource group (the open point from #88). The backend's Entra sign-in isn't confirmed either.
+
+I can't look into the cluster, because my network is blocked from Azure's API again. So I've closed that blind spot for good: **platform #104** makes `start` report dev's state in its own log:
+- Argo CD's Applications;
+- pods that aren't running;
+- the gateway's service with its events;
+- the backend's log.
+
+`start` fails, with the cause right there, if something isn't healthy. GitHub shows it to me regardless of my network.
+
+**Your one click:** approve **#104** (<https://github.com/Ulberg-Org/platform/pull/104/files>) when its CI is green. Its merge updates the running dev, and the report tells us right away whether the gateway and the backend's sign-in work.

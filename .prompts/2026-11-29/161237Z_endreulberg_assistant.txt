@@ -1,0 +1,11 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T16:12:37Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#102 is merged, and dev is starting with B2s. I'm following the run, about 15–20 minutes.
+
+It's the first start with the whole of C2: a server per app, Entra sign-in, the roles Job's network rule, and the backend's service account. So I'll report on all of it:
+- whether Azure created the server this time;
+- whether the roles Job succeeds;
+- whether Argo CD and the backend come up.

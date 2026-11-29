@@ -1,0 +1,22 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T18:06:01Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+The next step is the one Phase 4's "done when" is about: **"an app-repo merge reaches the cluster with no human touching the cluster."** Today it doesn't. Dev runs the image tag I set by hand in `apps/todo.yaml`. A merge to todo builds a new image, but dev keeps running the old one until someone bumps the tag in a PR.
+
+**My choice (simple and reversible): dev follows the app's `main` by itself.**
+- For each Application, Argo CD tells the plugin which commit it's rendering (`ARGOCD_APP_REVISION`). Todo's CI tags every image with exactly that commit (`todo/backend:<commit>`).
+- So the renderer, for environments marked as "following `main`" (dev), uses that commit as the image tag. No tag for dev in `apps/todo.yaml` any more, and no PR for it.
+- **The result:** a merge to todo → CI builds and signs the image → Argo CD sees the new commit and rolls dev to it. Nobody touches the cluster, and you don't click.
+- **One known race:** Argo CD can see the commit before CI has pushed the image. Then the pods wait in `ImagePullBackOff` for a minute or two and start by themselves once the image is there.
+- **Prod stays explicit:** prod gets a fixed tag through the release PR, your second approval (D99).
+
+**After that, in order:**
+1. **Argo CD's UI** through the gateway with Entra SSO (decided in D99).
+2. **The app's migrations in Azure** (D92): a migrator identity and a migration Job before each deployment. This is needed once the todo app gets tables.
+3. **`db-proxy` and `platform db`** (D87): your own access to the database from your machine.
+4. **The cluster baseline:** HPA, PDB and replica rules.
+5. **The release flow to prod,** with signed images and an admission policy.
+
+I'll start on "dev follows `main`" now. As always, there'll be one PR for you to approve.

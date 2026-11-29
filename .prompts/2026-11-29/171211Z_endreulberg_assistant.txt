@@ -1,0 +1,15 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T17:12:11Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+I found why Argo CD hasn't deployed anything in dev, and the fix is **platform #105**.
+
+**The cause:** dev's Argo CD runs renderer `v0.2.4`, an older release that can't read today's `dev.yaml` (it rejects the new field `signIn`). So Argo CD couldn't build anything from the repo: no gateway, no todo app. Locally the renderer is built from your checkout, so it never showed there.
+
+**#105:**
+1. **Renderer `v0.2.5`**, released today from `main`, is now pinned for dev by digest.
+2. **Argo CD's setup runs again when its dev settings change.** Otherwise Argo CD can't move to a new renderer: it can't update itself while it can't render anything.
+3. **A new CI check runs the pinned renderer against each PR's tree.** It failed on `v0.2.4` with exactly today's error and passes with `v0.2.5`. So a format change can no longer break dev unnoticed; the renderer has to be released first.
+
+**Your one click:** approve #105 (<https://github.com/Ulberg-Org/platform/pull/105/files>) once its CI is green; I'm watching it. After that I merge it, dev updates by itself, and `start`'s report shows whether Argo CD, the gateway and the backend's Entra sign-in now work.

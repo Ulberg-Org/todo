@@ -1,0 +1,18 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T18:11:48Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Step 1 is **platform #106**: the renderer can let dev follow each app's `main`, backwards compatible. Its CI is running.
+
+**What happens after you approve:**
+1. I merge it and release renderer **`v0.2.6`** (I tag it myself).
+2. **Step 2** follows as one PR:
+   - dev gets `appImages: main`, and the pin moves to `v0.2.6`;
+   - `apps/todo.yaml` loses its hand-set dev tag;
+   - **the leads' lever `dev-override`:** "Run workflow" with the app and a commit (or `main`). It checks that you're in `platform-leads` or `<app>-leads`, sets that commit in dev, and reports when it's synced and healthy;
+   - **D102 in PLAN:** dev follows `main`, the lever, and shared workflows living in the platform repo, called by app repos (from the second app on).
+
+One thing about the lever: an override lasts until dev is rebuilt by a new `start` after it has been destroyed. Then dev follows `main` again.
+
+**Your click now:** approve **#106** (<https://github.com/Ulberg-Org/platform/pull/106/files>) when it's green.
