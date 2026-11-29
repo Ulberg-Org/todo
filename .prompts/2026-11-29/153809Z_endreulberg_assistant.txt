@@ -1,0 +1,12 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:38:09Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Done:
+- **todo #49 is merged.** Its CI built, pushed and signed the new backend image `todo/backend:af1d9c9`.
+- **#100 now points dev at that image.** Its CI is running again on that change.
+
+**Your click:** approve **#100**: <https://github.com/Ulberg-Org/platform/pull/100/files>. I'll merge it when the checks are green, and dev starts by itself. Dev is down, so it's a full start of about 15 minutes, as the first test of the backend signing in with Entra.
+
+**Meanwhile I'll start on the database server per app** (D85, as agreed) on a separate branch.

@@ -1,0 +1,15 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:35:55Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Both C2 PRs are green:
+- **platform #100:** all checks green. The environment preview shows 41 resources to create (dev is down, so it's the whole environment, including the new service account and network rule), and the leftovers check finds nothing.
+- **todo #49:** all checks green.
+
+The order from before still holds:
+1. approve todo #49;
+2. I point #100 at the new backend image;
+3. you approve #100.
+
+I'm waiting for your answer on the database servers: one per app database, as I read your design. I'd build that as its own PR after C2, unless you want it first.

@@ -1,0 +1,23 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:35:27Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+No, apps aren't expected to share. But you've found a deviation I made without flagging it.
+
+**The design, as I read it from the repo:**
+- **Locally:** `local.yaml` says "one container per database".
+- **In Azure:** `dev.yaml`'s original host pattern was `{app}-{database}-dev`, i.e. one server per app database.
+- **D85** says "Postgres Flexible Server … private access" without spelling out per app, and **D69** (Entra sign-in) says nothing about sharing either.
+
+**What I built in Phase 3:** **one server per environment** (`psql-ulberg-dev`), with a database per app in it. Then in #88 I changed `dev.yaml`'s host to that shared server and wrote "one server per environment, a database per app (D85)". D85 doesn't say that. It was my reading, and it contradicts the local design.
+
+**In practice:** nothing is shared yet, because todo is the only app. But the structure invites sharing as soon as a second app arrives.
+
+**My fix,** going back to your design, a server per app database in every environment:
+- **The environment stack** creates one Postgres server per database in `databases`, e.g. `psql-todo-todo-dev`. Each gets its own admin, settings, restart, roles Job and diagnostic setting, in parallel per server and in sequence within each server (as now).
+- **`dev.yaml`'s host** goes back to the pattern `{app}-{database}-dev`, filled in by the renderer.
+- **D85 in PLAN** gets "one server per app database, as locally" written explicitly, so the next person can't misread it the way I did.
+- **Cost:** a B1ms server costs about 0.02 USD an hour, only while dev runs, per app database. That's negligible with one app.
+
+**The order:** first the C2 PRs (#49, #100), which are independent of this, then the server change as its own PR. Tell me if you'd rather have the server change first, or if I've read your design wrong.
