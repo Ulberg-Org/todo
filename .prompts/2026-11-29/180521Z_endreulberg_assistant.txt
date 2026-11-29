@@ -1,0 +1,21 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T18:05:21Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Yes, dev is live now, until about **22:00 UTC** (4 hours after the latest merge; another merge extends it). What there is to see:
+
+**Publicly**
+- **dev's address:** <http://ulberg-dev.swedencentral.cloudapp.azure.com/>. It answers **404 from Envoy**, which is right for now: the gateway runs on the static IP, but the API has no routes yet (Phase 6). The backend's health port isn't routed on purpose (D73).
+
+**In Azure's portal** (sign in as yourself; `platform-read` is enough):
+- **The resource group** with everything in dev: <https://portal.azure.com/#@e17ac17e-d8cd-4280-a4e5-94ad2bb85549/resource/subscriptions/21784576-1957-4336-89d8-a6ab6b571930/resourceGroups/rg-dev/overview>
+- **The cluster, its workloads** (Argo CD, gateway, the todo backend's two pods): <https://portal.azure.com/#@e17ac17e-d8cd-4280-a4e5-94ad2bb85549/resource/subscriptions/21784576-1957-4336-89d8-a6ab6b571930/resourceGroups/rg-dev/providers/Microsoft.ContainerService/managedClusters/aks-dev/workloads>
+- **The todo app's Postgres server** (General Purpose, Entra only, private): <https://portal.azure.com/#@e17ac17e-d8cd-4280-a4e5-94ad2bb85549/resource/subscriptions/21784576-1957-4336-89d8-a6ab6b571930/resourceGroups/rg-dev/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-ulberg-todo-todo-dev/overview>
+- **The Event Hubs namespace** with Azure Monitor's hubs (the server's logs, the Activity Log): <https://portal.azure.com/#@e17ac17e-d8cd-4280-a4e5-94ad2bb85549/resource/subscriptions/21784576-1957-4336-89d8-a6ab6b571930/resourceGroups/rg-dev/providers/Microsoft.EventHub/namespaces/evhns-ulberg-dev/eventhubs>
+
+**dev's own report from the last start:** Argo CD's Applications, the gateway's service and the backend's logs, from GitHub: <https://github.com/Ulberg-Org/platform/actions/runs/46291709430>. Open "start dev" and then the step "The environment's state".
+
+**Not there yet:**
+- **Argo CD's UI:** next in Phase 4 (through the gateway with Entra SSO).
+- **Grafana:** Phase 5.

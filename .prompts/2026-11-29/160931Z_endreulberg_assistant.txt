@@ -1,0 +1,12 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T16:09:31Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+The fix for Azure's capacity problem is ready: **platform #102**.
+- **Postgres size `Standard_B2s`** instead of B1ms. B1ms had no capacity in Sweden Central twice. B2s costs about 0.08 USD an hour per app database server while dev runs, versus 0.02 for B1ms.
+- **A new check in every PR's preview:** it lists the Postgres sizes Azure offers in the region, with their zones, and fails if the configured size isn't among them. It runs on GitHub's runner, so it doesn't depend on my blocked network, and it's tested against a fake `az`.
+
+#102's CI is running. Its log also gives me the evidence I couldn't fetch myself: which sizes and zones Sweden Central offers. If B2s isn't on the list, I'll adjust in the same PR before you approve.
+
+When it's green, the only thing left for you is **one approval of #102** (<https://github.com/Ulberg-Org/platform/pull/102/files>). Then dev starts by itself with Entra sign-in and a server per app.

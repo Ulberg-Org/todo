@@ -1,0 +1,6 @@
+author: endreulberg
+role: user
+timestamp: 2026-11-29T18:11:48Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+I want to remind you that you can make a repo that has workflows that are shared for multiple repos inside of the org.

@@ -1,0 +1,8 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T17:15:34Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#105 is all green, including the new check that the pinned renderer can render dev.
+
+It's waiting for your approval: <https://github.com/Ulberg-Org/platform/pull/105/files>. When you've approved it, I'll merge it, dev updates by itself, and I'll report what `start`'s report shows.

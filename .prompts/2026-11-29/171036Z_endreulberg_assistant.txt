@@ -1,0 +1,6 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T17:10:36Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+The release is still building. Building for two CPU architectures (one of them emulated) usually takes 10–20 minutes. My watcher reports back by itself when it's done. Then I'll put in the new digest, check it, and open the PR.

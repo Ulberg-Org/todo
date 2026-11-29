@@ -1,0 +1,11 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T17:48:52Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#105 is merged. The run is underway:
+1. `shared` copies renderer v0.2.5 into ACR;
+2. `start dev` re-runs Argo CD's setup with the new renderer;
+3. the report shows what dev runs.
+
+I'm following it, and will report Argo CD's Applications, the gateway and the backend's log as soon as it's done.

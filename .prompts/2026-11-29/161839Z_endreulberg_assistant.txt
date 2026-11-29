@@ -1,0 +1,14 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T16:18:39Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Azure refused B2s too. Sweden Central has no Burstable capacity for Postgres right now. That's a known regional limit: another project is waiting for "Burstable capacity granted" in exactly that region ([bardery#39](https://github.com/albert-schilling/bardery/issues/39)), and Microsoft recommends General Purpose, another region or a support request ([Microsoft Q&A](https://learn.microsoft.com/en-us/answers/questions/6058046/postgresql-flexible-server-deployment-fails-in-cen)).
+
+**I've decided, as the simplest remedy that doesn't need you: platform #103.**
+- **General Purpose `Standard_D2ds_v5`,** a different hardware pool from Burstable. CI's size check from #102 shows it's offered in all three zones.
+- **Cost:** about 0.18 USD an hour per app database server while dev runs, roughly 1.7 NOK an hour more than B1ms. That's within the budget.
+- **The tier now follows from the size** (B Burstable, D General Purpose, E Memory Optimized), tested, and checked in the plan step so a typo fails at once.
+- **Back to B1ms** once a support request grants Burstable capacity. It's a click in Azure's portal whenever you like, and I'll note it as a TODO in PLAN.
+
+#103's CI is running. When it's green, the one thing left for you is **approving #103** (<https://github.com/Ulberg-Org/platform/pull/103/files>). Then dev starts by itself, and I'll report.

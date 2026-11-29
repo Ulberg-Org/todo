@@ -1,0 +1,10 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T16:30:33Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#103 is merged, and dev is starting with a General Purpose server. I'm following the run, about 15–20 minutes, and will report on four things:
+- whether Azure creates `psql-ulberg-todo-todo-dev` this time;
+- whether the roles Job gets through its new network rule;
+- whether Argo CD comes up;
+- whether the backend signs in with Entra.

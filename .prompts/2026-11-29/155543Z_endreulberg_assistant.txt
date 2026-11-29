@@ -1,0 +1,13 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:55:43Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+I miscounted: the run has only been going **11 minutes** (15:44 to 15:55 UTC). A full start takes about 15, so nothing's wrong yet.
+
+I can't look into the cluster right now: my network is being blocked from Azure's API again ("The request is blocked", the same as earlier days). My watcher reads the result from GitHub's run log instead, which doesn't need Azure, so I'll still get it.
+
+**Status:**
+- **merged:** #100 and todo #49 (C2), todo #50 (D85's wording);
+- **running:** dev's start with C2;
+- **open, waiting for C2's result:** #101 (a server per app). You've already approved it, so I'll merge it as soon as C2 has shown its result. No new click from you is needed.

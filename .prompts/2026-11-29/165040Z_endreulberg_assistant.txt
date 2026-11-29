@@ -1,0 +1,6 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T16:50:40Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#104 is merged. Its run updates the running dev, then waits up to 10 minutes for Argo CD and prints dev's state in the log. I'm following it, and as soon as the report is in I'll tell you what it shows about the gateway and the backend's Entra sign-in.

@@ -1,0 +1,6 @@
+author: endreulberg
+role: user
+timestamp: 2026-11-29T18:09:43Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+Ok, that is acceptable as long as there is a lever I can pull to make something other than main run in dev easily. So there has to be a github action that only the platform or app leads can pull to be able override what is in dev. Aside from that ok. The other steps sounds fine for now

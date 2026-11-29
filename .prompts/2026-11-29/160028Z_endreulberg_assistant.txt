@@ -1,0 +1,8 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T16:00:28Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+#101 is merged, and its run is retrying dev: a server per app, `psql-ulberg-todo-todo-dev`, together with C2 (the Entra sign-in).
+
+I'm following it in GitHub's log, which doesn't need my blocked access to Azure. It takes about 15–20 minutes. I'll report whether Azure had capacity this time, and how the roles Job and the backend did.

@@ -1,0 +1,12 @@
+author: endreulberg
+role: assistant
+timestamp: 2026-11-29T15:44:03Z
+session: 65ce0d37-90f3-444e-87a8-31d5665c9866
+
+The database-per-app change is ready, as two PRs:
+- **platform #101:** one Postgres server per app database (`psql-ulberg-todo-todo-dev`), each with its own admin binding, settings, restart, roles Job, diagnostic setting and identity. Only the admin identity, the DNS zone and the subnet stay shared per environment. `dev.yaml`'s host is a pattern again. Environment tests pass 14/14 (with a new test that each app gets its own server), renderer 21/21, no warnings.
+- **todo #50:** D85 in PLAN now says it outright: "one Postgres server per app database, never shared with another app, as locally".
+
+**Still running:** dev's start with C2 (#100). When it's done, I'll check that the roles Job and the backend reach Postgres, and that the backend signs in with its Entra token.
+
+**Your approvals:** #101 (<https://github.com/Ulberg-Org/platform/pull/101/files>) and todo #50 (<https://github.com/Ulberg-Org/todo/pull/50/files>). I'd suggest waiting with #101 until I've reported on C2's run, so we test one change at a time in dev.
