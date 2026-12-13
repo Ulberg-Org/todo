@@ -31,7 +31,7 @@ USER 1654
 ENTRYPOINT ["dotnet", "watch", "--non-interactive", "--project", "src/TodoBackend", "run", "--artifacts-path", "/tmp/artifacts"]
 
 # The release image, last so a plain `docker build` (CI) builds it.
-FROM mcr.microsoft.com/dotnet/aspnet:11.0.0-resolute-chiseled@sha256:fc0ee12f9ea79bde6cda88c7a34e5467fe383dbb62276be0ec13e5e9cc1654ac AS release
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute-chiseled@sha256:c0ae9f8e4c8d69cee1d66dbed6b0fcc9fbbe460ac20315ea4abd1fc11fc8adf6 AS release
 WORKDIR /app
 COPY --from=build /app ./
 # What /version reports (BuildInfo): set by CI from the commit it builds.
