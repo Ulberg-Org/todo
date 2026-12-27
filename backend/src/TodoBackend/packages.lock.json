@@ -99,12 +99,12 @@
       },
       "Oxpecker": {
         "type": "Direct",
-        "requested": "[2.1.1, )",
-        "resolved": "2.1.1",
-        "contentHash": "yvjmhyoUAgP5eIj69nUNJAexPr0i8CMqGOSMy5fq0hnb1qUbLGmB4TtbfgMQx19v+2RWlfU3/vS/Cxt1CTBD9w==",
+        "requested": "[3.0.0, )",
+        "resolved": "3.0.0",
+        "contentHash": "tfs5FEclwsPeTTO8BqX2VdN+QrGa/H9Xi+dfp9gb1ShUSphcCS5mXRlOkwj8i6ozWhxZqcp4QhY29jNCF4r8Zw==",
         "dependencies": {
-          "Microsoft.IO.RecyclableMemoryStream": "3.0.1",
-          "Oxpecker.ViewEngine": "2.1.0",
+          "Microsoft.IO.RecyclableMemoryStream": "4.0.1",
+          "Oxpecker.ViewEngine": "3.0.0",
           "TypeShape": "10.0.0"
         }
       },
@@ -149,8 +149,8 @@
       },
       "Microsoft.IO.RecyclableMemoryStream": {
         "type": "Transitive",
-        "resolved": "3.0.1",
-        "contentHash": "s/s20YTVY9r9TPfTrN5g8zPF1YhwxyqO6PxUkrYTGI2B+OGPe9AdajWZrLhFqXIvqIW23fnUE4+ztrUWNU1+9g=="
+        "resolved": "4.0.1",
+        "contentHash": "+AgZ8B7QIcy2MZyqp1eeJlSgt03h0oyPeEhNWb1aAdgV9C0l8HdboJ1yt/DMu9qv7HTOA18WJUzKWB3j/WlTqg=="
       },
       "OpenTelemetry": {
         "type": "Transitive",
@@ -175,8 +175,8 @@
       },
       "Oxpecker.ViewEngine": {
         "type": "Transitive",
-        "resolved": "2.1.0",
-        "contentHash": "kpDF27llCi+Jmns2GclN0yUDr8WM2LeHZK70YbjcOuk2vXyPDUv5Hk6gemlIcQgeoWskJM+4RlPFZa+tLhNk8Q==",
+        "resolved": "3.0.0",
+        "contentHash": "fEvtBulZz1xWg4xhnrw+ECU5pJh3T8XQdXZV7MjIwCcE9tPvCG6C8rYUExdjxv5meRT31QnDgmi6AvWeGJm8+Q==",
         "dependencies": {
           "FSharp.Core": "10.0.100"
         }
